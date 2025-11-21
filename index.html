@@ -1,0 +1,43 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>SOM Pro 颜色光谱视图</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+        <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+        <style>
+            body { margin: 0; background: #1a1a1a; }
+            #map { width: 100vw; height: 100vh; }
+            .leaflet-container { background: #1a1a1a; }
+        </style>
+    </head>
+    <body>
+        <div id="map"></div>
+        <script>
+            var url = 'som_web_ready.jpg';
+            var img = new Image();
+            img.src = url;
+
+            img.onload = function() {
+                var w = this.width;
+                var h = this.height;
+                var map = L.map('map', {
+                    minZoom: -4,
+                    maxZoom: 4,
+                    center: [0, 0],
+                    zoom: -2,
+                    crs: L.CRS.Simple,
+                    attributionControl: false
+                });
+                var southWest = map.unproject([0, h], map.getMaxZoom()-1);
+                var northEast = map.unproject([w, 0], map.getMaxZoom()-1);
+                var bounds = new L.LatLngBounds(southWest, northEast);
+                L.imageOverlay(url, bounds).addTo(map);
+                map.fitBounds(bounds);
+            }
+        </script>
+    </body>
+    </html>
+    
